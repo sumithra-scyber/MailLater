@@ -1,8 +1,8 @@
 # MailLater Project Status
 
-**Current Branch:** `feature/gmail-oauth`  
-**Latest Commit:** Pending Phase 3 commit  
-**Overall Progress:** Phase 3 (Gmail Integration)
+**Current Branch:** `feature/email-management`  
+**Latest Commit:** Pending Phase 4 commit  
+**Overall Progress:** Phase 4 (Email Management)
 
 ## Module Status
 
@@ -12,8 +12,8 @@
 | Phase 1: Project Foundation | Completed | Modular monolith `server/src/`, TS + Tailwind `client/`, root docs |
 | Phase 2: Authentication | Completed | Session-based auth, HttpOnly cookies, Remember Me, rate limiting, protected routes |
 | Phase 3: Gmail Integration | Completed | Google OAuth 2.0, AES-256-GCM encrypted refresh tokens, 90-day metadata sync |
-| Phase 4: Email Management | Not Started | Next planned phase |
-| Phase 5: Contact Management | Not Started | — |
+| Phase 4: Email Management | Completed | Inbox, Sent, Drafts, Compose, Reply, Forward, on-demand body fetch, rate-limited Send |
+| Phase 5: Contact Management | Not Started | Next planned phase |
 | Phase 6: Scheduling & Follow-ups | Not Started | — |
 | Phase 7: AI Email Assistant | Not Started | — |
 | Phase 8: Security Hardening | Not Started | Cross-cutting security applied in each phase |
@@ -22,4 +22,4 @@
 
 ## Next Planned Feature
 
-- **Phase 4 — Email Management** (`feature/email-management`): Inbox, Sent, Drafts, View Email (on-demand body fetch), Compose, Reply, Forward, and Send.
+- **Phase 5 — Contact Management** (`feature/contact-management`): Automatic contact creation, contact profiles, categories, communication timeline, and email priority.
