@@ -7,6 +7,8 @@ const navItems = [
   { to: "/sent", label: "Sent" },
   { to: "/drafts", label: "Drafts" },
   { to: "/contacts", label: "Contacts" },
+  { to: "/scheduled", label: "Scheduled" },
+  { to: "/follow-ups", label: "Follow-ups" },
 ];
 
 export function AppLayout() {

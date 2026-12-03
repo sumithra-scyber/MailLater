@@ -14,6 +14,7 @@ const env = {
   googleRedirectUri:
     process.env.GOOGLE_REDIRECT_URI || "http://localhost:5000/api/gmail/callback",
   tokenEncryptionKey: process.env.TOKEN_ENCRYPTION_KEY || "",
+  redisUrl: process.env.REDIS_URL || "",
 };
 
 module.exports = env;
