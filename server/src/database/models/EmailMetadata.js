@@ -46,6 +46,11 @@ const emailMetadataSchema = new mongoose.Schema(
       type: [String],
       default: [],
     },
+    priority: {
+      type: String,
+      enum: ["high", "medium", "low", "none"],
+      default: "none",
+    },
   },
   {
     timestamps: true,

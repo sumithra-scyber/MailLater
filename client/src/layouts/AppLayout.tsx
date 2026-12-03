@@ -6,6 +6,7 @@ const navItems = [
   { to: "/inbox", label: "Inbox" },
   { to: "/sent", label: "Sent" },
   { to: "/drafts", label: "Drafts" },
+  { to: "/contacts", label: "Contacts" },
 ];
 
 export function AppLayout() {

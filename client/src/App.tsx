@@ -8,6 +8,7 @@ import { DashboardPage } from "./pages/DashboardPage";
 import { InboxPage } from "./pages/InboxPage";
 import { DraftsPage } from "./pages/DraftsPage";
 import { ComposePage } from "./pages/ComposePage";
+import { ContactsPage } from "./pages/ContactsPage";
 
 function App() {
   return (
@@ -23,6 +24,7 @@ function App() {
               <Route path="/sent" element={<InboxPage folder="sent" />} />
               <Route path="/drafts" element={<DraftsPage />} />
               <Route path="/compose" element={<ComposePage />} />
+              <Route path="/contacts" element={<ContactsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />

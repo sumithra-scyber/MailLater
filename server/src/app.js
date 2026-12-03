@@ -7,6 +7,7 @@ const env = require("./config/env");
 const authRoutes = require("./modules/authentication/auth.routes");
 const gmailRoutes = require("./modules/gmail/gmail.routes");
 const emailRoutes = require("./modules/emails/emails.routes");
+const contactRoutes = require("./modules/contacts/contacts.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -63,6 +64,7 @@ app.get("/api/health", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/gmail", gmailRoutes);
 app.use("/api/emails", emailRoutes);
+app.use("/api/contacts", contactRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
