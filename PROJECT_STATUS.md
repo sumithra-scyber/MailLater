@@ -1,8 +1,8 @@
 # MailLater Project Status
 
-**Current Branch:** `feature/scheduling`  
-**Latest Commit:** Pending Phase 6 commit  
-**Overall Progress:** Phase 6 (Scheduling & Follow-ups)
+**Current Branch:** `feature/ai-assistant`  
+**Latest Commit:** Pending Phase 7 commit  
+**Overall Progress:** Phase 7 (AI Email Assistant)
 
 ## Module Status
 
@@ -15,11 +15,11 @@
 | Phase 4: Email Management | Completed | Inbox, Sent, Drafts, Compose, Reply, Forward, on-demand body fetch, rate-limited Send |
 | Phase 5: Contact Management | Completed | Auto-sync contacts from emails, categories, communication timeline, email priority |
 | Phase 6: Scheduling & Follow-ups | Completed | Scheduled emails (MongoDB + BullMQ/Redis worker), idempotent sending, follow-up reminders |
-| Phase 7: AI Email Assistant | Not Started | Next planned phase |
-| Phase 8: Security Hardening | Not Started | Cross-cutting security applied in each phase |
+| Phase 7: AI Email Assistant | Completed | LLM provider abstraction, 5 capabilities, prompt-injection delimiters, AI history |
+| Phase 8: Security Hardening | Not Started | Next planned phase |
 | Phase 9: Dashboard & UI Refinement | Not Started | — |
 | Phase 10: Testing & Deployment | Not Started | — |
 
 ## Next Planned Feature
 
-- **Phase 7 — AI Email Assistant** (`feature/ai-assistant`): LLM provider abstraction, 5 core AI capabilities, prompt-injection safeguards, and AI interaction history.
+- **Phase 8 — Security Hardening** (`feature/security-hardening`): Sensitive information detection before sending, audit logging (90-day retention), and security review.

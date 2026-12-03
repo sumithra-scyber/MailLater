@@ -9,6 +9,7 @@ const gmailRoutes = require("./modules/gmail/gmail.routes");
 const emailRoutes = require("./modules/emails/emails.routes");
 const contactRoutes = require("./modules/contacts/contacts.routes");
 const schedulingRoutes = require("./modules/scheduling/scheduling.routes");
+const aiRoutes = require("./modules/ai-assistant/ai.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -67,6 +68,7 @@ app.use("/api/gmail", gmailRoutes);
 app.use("/api/emails", emailRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/scheduling", schedulingRoutes);
+app.use("/api/ai", aiRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
