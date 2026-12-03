@@ -9,6 +9,11 @@ const env = {
   mongoUri: process.env.MONGODB_URI || "",
   sessionSecret: process.env.SESSION_SECRET || "dev-only-change-me-in-production",
   rememberMeDays: Number(process.env.SESSION_REMEMBER_DAYS) || 14,
+  googleClientId: process.env.GOOGLE_CLIENT_ID || "",
+  googleClientSecret: process.env.GOOGLE_CLIENT_SECRET || "",
+  googleRedirectUri:
+    process.env.GOOGLE_REDIRECT_URI || "http://localhost:5000/api/gmail/callback",
+  tokenEncryptionKey: process.env.TOKEN_ENCRYPTION_KEY || "",
 };
 
 module.exports = env;
