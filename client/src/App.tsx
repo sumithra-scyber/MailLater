@@ -1,35 +1,24 @@
-import { useEffect, useState } from "react";
-import api from "./services/api";
-
-interface HealthResponse {
-  success: boolean;
-  message: string;
-  project: string;
-  environment?: string;
-}
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import { AuthProvider } from "./contexts/AuthContext";
+import { ProtectedRoute } from "./routes/ProtectedRoute";
+import { LoginPage } from "./pages/LoginPage";
+import { RegisterPage } from "./pages/RegisterPage";
+import { DashboardPage } from "./pages/DashboardPage";
 
 function App() {
-  const [message, setMessage] = useState<string>("Connecting to backend...");
-
-  useEffect(() => {
-    api
-      .get<HealthResponse>("/health")
-      .then((response) => {
-        setMessage(response.data.message);
-      })
-      .catch((error) => {
-        console.error("Backend connection failed:", error);
-        setMessage("Could not connect to the backend.");
-      });
-  }, []);
-
   return (
-    <main className="min-h-screen bg-slate-50 text-slate-900 flex items-center justify-center p-6">
-      <div className="max-w-md w-full rounded-xl bg-white border border-slate-200 p-8 shadow-sm text-center space-y-3">
-        <h1 className="text-2xl font-semibold tracking-tight">MailLater</h1>
-        <p className="text-sm text-slate-600">{message}</p>
-      </div>
-    </main>
+    <BrowserRouter>
+      <AuthProvider>
+        <Routes>
+          <Route path="/login" element={<LoginPage />} />
+          <Route path="/register" element={<RegisterPage />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<DashboardPage />} />
+          </Route>
+          <Route path="*" element={<Navigate to="/dashboard" replace />} />
+        </Routes>
+      </AuthProvider>
+    </BrowserRouter>
   );
 }
 

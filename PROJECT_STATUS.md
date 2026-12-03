@@ -1,8 +1,8 @@
 # MailLater Project Status
 
-**Current Branch:** `feature/project-setup`  
-**Latest Commit:** Pending Phase 1 commit  
-**Overall Progress:** Phase 1 (Project Foundation)
+**Current Branch:** `feature/authentication`  
+**Latest Commit:** Pending Phase 2 commit  
+**Overall Progress:** Phase 2 (Authentication)
 
 ## Module Status
 
@@ -10,8 +10,8 @@
 |---|---|---|
 | Phase 0: Repository Inspection | Completed | Assessed existing `client/` and `server/` setup |
 | Phase 1: Project Foundation | Completed | Modular monolith `server/src/`, TS + Tailwind `client/`, root docs |
-| Phase 2: Authentication | Not Started | Next planned phase |
-| Phase 3: Gmail Integration | Not Started | — |
+| Phase 2: Authentication | Completed | Session-based auth, HttpOnly cookies, Remember Me, rate limiting, protected routes |
+| Phase 3: Gmail Integration | Not Started | Next planned phase |
 | Phase 4: Email Management | Not Started | — |
 | Phase 5: Contact Management | Not Started | — |
 | Phase 6: Scheduling & Follow-ups | Not Started | — |
@@ -22,4 +22,4 @@
 
 ## Next Planned Feature
 
-- **Phase 2 — Authentication**: User registration, session-based login, logout, and protected routes (`feature/authentication`).
+- **Phase 3 — Gmail Integration** (`feature/gmail-oauth`): Google OAuth 2.0 connection, encrypted refresh-token storage, and initial 90-day email synchronization.
