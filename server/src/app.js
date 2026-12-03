@@ -11,6 +11,11 @@ const contactRoutes = require("./modules/contacts/contacts.routes");
 const schedulingRoutes = require("./modules/scheduling/scheduling.routes");
 const aiRoutes = require("./modules/ai-assistant/ai.routes");
 const securityRoutes = require("./modules/security/security.routes");
+const { requireAuth } = require("./middleware/authMiddleware");
+const EmailMetadata = require("./database/models/EmailMetadata");
+const FollowUpReminder = require("./database/models/FollowUpReminder");
+const ScheduledEmail = require("./database/models/ScheduledEmail");
+const AuditLog = require("./database/models/AuditLog");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -71,6 +76,34 @@ app.use("/api/contacts", contactRoutes);
 app.use("/api/scheduling", schedulingRoutes);
 app.use("/api/ai", aiRoutes);
 app.use("/api/security", securityRoutes);
+
+app.get("/api/dashboard/summary", requireAuth, async (req, res, next) => {
+  try {
+    const userId = req.userId;
+    const now = new Date();
+    const [importantEmails, awaitingResponses, overdueFollowUps, upcomingScheduled, recentActivity] =
+      await Promise.all([
+        EmailMetadata.countDocuments({ userId, priority: "high" }),
+        FollowUpReminder.countDocuments({ userId, status: "pending" }),
+        FollowUpReminder.countDocuments({ userId, status: "pending", dueAt: { $lt: now } }),
+        ScheduledEmail.countDocuments({ userId, status: "scheduled" }),
+        AuditLog.find({ userId }).sort({ createdAt: -1 }).limit(5).lean(),
+      ]);
+
+    res.json({
+      success: true,
+      summary: {
+        importantEmails,
+        awaitingResponses,
+        overdueFollowUps,
+        upcomingScheduled,
+        recentActivity,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+});
 
 app.use(notFoundHandler);
 app.use(errorHandler);
