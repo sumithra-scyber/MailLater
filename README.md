@@ -2,31 +2,19 @@
 
 AI-Powered Email Intelligence and Relationship Management Platform.
 
-## Overview
+## Features
 
-MailLater integrates with existing email providers (starting with Gmail) to make email management lighter, more organized, and more intelligent through:
-
-- Email organization & hybrid storage
-- Contact & relationship tracking
-- Email scheduling & follow-up reminders
-- AI-powered email assistance
-- Security & privacy controls
-
-## Technology Stack
-
-- **Frontend**: React, TypeScript, Vite, Tailwind CSS, React Router, Axios
-- **Backend**: Node.js, Express.js (Modular Monolith)
-- **Database**: MongoDB with Mongoose ODM
-- **Authentication**: Session-based authentication with secure HttpOnly cookies
-
-## Project Structure
-
-- `client/` — React + TypeScript + Vite frontend
-- `server/` — Express.js modular monolith backend
+- **Authentication**: Session-based auth with HttpOnly cookies, Remember Me, and rate limiting.
+- **Gmail Integration**: Google OAuth 2.0, AES-256-GCM encrypted refresh tokens, 90-day metadata sync.
+- **Email Management**: Inbox, Sent, Drafts, Compose, Reply, Forward, and on-demand body fetching.
+- **Contact & Relationship Management**: Auto-synced contacts, categories, communication timeline, and email priority.
+- **Scheduling & Follow-ups**: Scheduled emails via MongoDB + BullMQ/Redis worker, and follow-up reminders.
+- **AI Email Assistant**: 5 capabilities (Generate, Rewrite, Tone Analysis, Context-Aware, Smart Reply) with prompt-injection safeguards.
+- **Security & Privacy**: Pre-send sensitive data detection, 90-day TTL audit logging, and strict `userId` isolation.
 
 ## Setup & Running
 
-### Backend
+### 1. Backend
 
 ```bash
 cd server
@@ -35,7 +23,14 @@ npm install
 npm run dev
 ```
 
-### Frontend
+### 2. Background Worker (for Scheduled Emails)
+
+```bash
+cd server
+npm run worker
+```
+
+### 3. Frontend
 
 ```bash
 cd client
@@ -44,4 +39,12 @@ npm install
 npm run dev
 ```
 
-The frontend runs on `http://localhost:5173` and the backend runs on `http://localhost:5000`.
+## Testing
+
+```bash
+# Backend unit tests
+cd server && npm test
+
+# Frontend type-check & production build
+cd client && npx tsc --noEmit && npm run build
+```
