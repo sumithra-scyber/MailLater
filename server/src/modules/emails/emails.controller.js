@@ -1,4 +1,5 @@
 const emailsService = require("./emails.service");
+const { logAuditEvent } = require("../security/audit.service");
 const { sendEmailSchema, draftSchema } = require("./emails.validation");
 
 function validate(schema, body) {
@@ -34,6 +35,12 @@ async function send(req, res, next) {
   try {
     const payload = validate(sendEmailSchema, req.body);
     const result = await emailsService.sendEmail(req.userId, payload);
+    logAuditEvent({
+      userId: req.userId,
+      action: "email_send",
+      ipAddress: req.ip,
+      metadata: { gmailMessageId: result.gmailMessageId },
+    });
     res.json({ success: true, ...result });
   } catch (error) {
     next(error);

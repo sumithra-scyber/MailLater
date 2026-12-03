@@ -10,6 +10,7 @@ const emailRoutes = require("./modules/emails/emails.routes");
 const contactRoutes = require("./modules/contacts/contacts.routes");
 const schedulingRoutes = require("./modules/scheduling/scheduling.routes");
 const aiRoutes = require("./modules/ai-assistant/ai.routes");
+const securityRoutes = require("./modules/security/security.routes");
 const { notFoundHandler, errorHandler } = require("./middleware/errorHandler");
 
 const app = express();
@@ -69,6 +70,7 @@ app.use("/api/emails", emailRoutes);
 app.use("/api/contacts", contactRoutes);
 app.use("/api/scheduling", schedulingRoutes);
 app.use("/api/ai", aiRoutes);
+app.use("/api/security", securityRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

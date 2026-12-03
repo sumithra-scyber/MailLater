@@ -10,6 +10,7 @@ const navItems = [
   { to: "/scheduled", label: "Scheduled" },
   { to: "/follow-ups", label: "Follow-ups" },
   { to: "/ai-assistant", label: "AI Assistant" },
+  { to: "/settings", label: "Settings" },
 ];
 
 export function AppLayout() {

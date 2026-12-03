@@ -1,5 +1,6 @@
 const env = require("../../config/env");
 const authService = require("./auth.service");
+const { logAuditEvent } = require("../security/audit.service");
 const {
   registerSchema,
   loginSchema,
@@ -49,7 +50,9 @@ async function login(req, res, next) {
       success: true,
       user,
     });
+    logAuditEvent({ userId: user.id, action: "login_success", ipAddress: req.ip });
   } catch (error) {
+    logAuditEvent({ action: "login_failure", ipAddress: req.ip });
     next(error);
   }
 }
@@ -86,7 +89,9 @@ async function me(req, res, next) {
       success: true,
       user,
     });
+    logAuditEvent({ userId: user.id, action: "login_success", ipAddress: req.ip });
   } catch (error) {
+    logAuditEvent({ action: "login_failure", ipAddress: req.ip });
     next(error);
   }
 }

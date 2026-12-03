@@ -12,6 +12,7 @@ import { ContactsPage } from "./pages/ContactsPage";
 import { ScheduledPage } from "./pages/ScheduledPage";
 import { FollowUpsPage } from "./pages/FollowUpsPage";
 import { AiAssistantPage } from "./pages/AiAssistantPage";
+import { SettingsPage } from "./pages/SettingsPage";
 
 function App() {
   return (
@@ -31,6 +32,7 @@ function App() {
               <Route path="/scheduled" element={<ScheduledPage />} />
               <Route path="/follow-ups" element={<FollowUpsPage />} />
               <Route path="/ai-assistant" element={<AiAssistantPage />} />
+              <Route path="/settings" element={<SettingsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/dashboard" replace />} />
